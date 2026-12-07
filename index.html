@@ -174,7 +174,17 @@ textarea{min-height:110px;resize:vertical;line-height:1.5}
 .opts{display:grid;gap:10px}
 .opt{direction:ltr;text-align:left;min-height:54px;padding:10px 16px;border-radius:16px;background:var(--bg);border:2px solid var(--ln);font:500 17px Poppins,sans-serif}
 .opt.ok{background:#dcfce7;border-color:var(--ok);color:#0b4d24}.opt.no{background:#fee2e2;border-color:var(--no);color:#7a1212}
-.fb{border-radius:16px;padding:12px 14px;font-weight:500}.fb.ok{background:#dcfce7;color:#0b4d24}.fb.no{background:#fff1c7;color:#5a3b00}
+.fb{border-radius:16px;padding:12px 14px;font-weight:500}
+.qt{white-space:pre-line}
+.built{min-height:58px;border:2px dashed var(--ln);border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;direction:ltr}
+.chips{display:flex;flex-wrap:wrap;gap:8px;direction:ltr}
+.chip{min-height:44px;padding:0 14px;border-radius:12px;background:var(--soft);border:2px solid var(--ln);font-weight:600;font-size:16px}
+.chip.on{background:var(--vi);color:#fff;border-color:var(--vi)}.chip.used{opacity:.25;pointer-events:none}
+.evb{border-radius:24px;padding:18px;background:linear-gradient(135deg,#ffd6e8,#e9ddff 60%,#d5fbf4);color:#4a1438;display:grid;gap:8px;margin-bottom:14px;box-shadow:0 4px 0 var(--ln)}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mt{min-height:58px;border-radius:14px;background:var(--bg);border:2px solid var(--ln);font-weight:700;padding:6px}
+.mt.sel{border-color:var(--vi);background:var(--soft)}.mt.done{background:#dcfce7;border-color:var(--ok);color:#0b4d24;pointer-events:none}.mt.bad{background:#fee2e2;border-color:var(--no)}
+.grp{font:800 20px Cairo,sans-serif;margin:20px 0 10px}.fb.ok{background:#dcfce7;color:#0b4d24}.fb.no{background:#fff1c7;color:#5a3b00}
 .done{text-align:center;display:grid;gap:12px;justify-items:center}
 .big{font:800 clamp(46px,12vw,64px)/1 Cairo,sans-serif;color:var(--vi)}
 @keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}.pop{animation:pop .45s ease-out}
@@ -381,23 +391,150 @@ reading:[
 {u:5,title:'Do You Really Need It?',text:'Many teenagers buy things they don\'t need because of advertising and social media. Experts suggest a simple rule: wait 24 hours before buying anything that is not necessary. Often, the desire to buy disappears. Making a monthly budget, and saving a little every week so that you can afford important things later, also helps young consumers control their spending.',qs:[QQ('Why do some teens buy things they don\'t need?',['because of advertising and social media','because they are hungry','because shops are closed','because of homework'],'النص: because of advertising and social media.',5),QQ('The 24-hour rule means ___.',['wait a day before buying','buy within a day','shop every day','sleep 24 hours'],'انتظري يوماً قبل الشراء.',5),QQ('Why should young people save every week?',['so that they can afford important things','to buy more ads','to stop studying','to spend it all at once'],'النص: so that you can afford important things.',5)]},
 {u:6,title:'Do We Speak the Same Language?',text:'Some researchers say that men and women often communicate differently. In many studies, women used conversation to build relationships, while men more often used it to share information or solve problems. However, experts warn us not to believe every stereotype. Each person is different, and good communication means listening carefully and trying to understand the other person.',qs:[QQ('According to the studies, women often use conversation to ___.',['build relationships','solve math problems','sell things','avoid people'],'النص: to build relationships.',6),QQ('What do experts warn us about?',['believing every stereotype','talking too much','listening carefully','using phones'],'النص: not to believe every stereotype.',6),QQ('Good communication means ___.',['listening carefully','talking loudly','never asking questions','changing the subject'],'النص: listening carefully.',6)]}]}};
 
-/* ---------- التجديد التلقائي كل يومين ---------- */
+/* ---------- محتوى إثرائي إضافي (خارج المنهج وبنفس سياق الوحدات) ---------- */
+WORDS.g1.push(
+['population','noun','عدد السكان','The population of Riyadh is growing.',1],['modern','adjective','حديث','Riyadh is a modern city.',1],['tradition','noun','تقليد','Arabic coffee is an old Saudi tradition.',1],['develop','verb','يطوّر / يتطوّر','The country continues to develop quickly.',1],['global','adjective','عالمي','Pollution is a global problem.',1],
+['employee','noun','موظف','Every employee has a desk.',2],['skill','noun','مهارة','Teamwork is an important skill.',2],['hire','verb','يوظّف','The company will hire new nurses.',2],['qualification','noun','مؤهّل','She has the right qualification for the job.',2],['apply','verb','يتقدّم بطلب','I want to apply for this job.',2],
+['technology','noun','تقنية','Technology makes life easier.',3],['device','noun','جهاز','This device can translate languages.',3],['forecast','noun','توقّعات الطقس','The weather forecast says it will rain.',3],['possible','adjective','ممكن','It is possible to live on Mars one day.',3],['century','noun','قرن','Life will be different next century.',3],
+['product','noun','منتج','This product is very popular.',4],['discount','noun','خصم','There is a big discount today.',4],['attract','verb','يجذب','Bright colors attract customers.',4],['quality','noun','جودة','This bag is high quality.',4],['compare','verb','يقارن','Always compare prices before you buy.',4],
+['accident','noun','حادث','He had a small car accident.',5],['prevent','verb','يمنع','We can prevent fires at home.',5],['careful','adjective','حذر','Be careful on the stairs.',5],['emergency','noun','حالة طارئة','Stay calm in an emergency.',5],['danger','noun','خطر','Fire is a danger in the kitchen.',5],
+['exercise','noun','تمرين رياضي','Exercise is good for your heart.',6],['diet','noun','نظام غذائي','A balanced diet keeps you healthy.',6],['headache','noun','صداع','I have a bad headache.',6],['relax','verb','يسترخي','Try to relax before the exam.',6],['nervous','adjective','متوتّر','She feels nervous before tests.',6]);
+WORDS.g3.push(
+['teamwork','noun','عمل جماعي','Teamwork helps us finish faster.',1],['benefit','noun','فائدة','Reading has many benefits.',1],['relationship','noun','علاقة','They have a good relationship.',1],['support','verb','يدعم','Friends support each other.',1],['rely','verb','يعتمد على','You can rely on me.',1],
+['donate','verb','يتبرّع','She donates money every Ramadan.',2],['achieve','verb','يحقّق','She worked hard to achieve her dream.',2],['leader','noun','قائد','A good leader listens to others.',2],['contribution','noun','مساهمة','His contribution to science was huge.',2],['generous','adjective','كريم','My grandfather is very generous.',2],
+['invent','verb','يخترع','Who invented the airplane?',3],['artificial','adjective','اصطناعي','Artificial intelligence is changing the world.',3],['convenient','adjective','مريح وملائم','Online shopping is very convenient.',3],['future','noun','المستقبل','Robots will help us in the future.',3],['wireless','adjective','لاسلكي','I use wireless headphones.',3],
+['channel','noun','قناة','Change the channel, please.',4],['series','noun','مسلسل','My favorite series has ten episodes.',4],['episode','noun','حلقة','I watched the last episode yesterday.',4],['viewer','noun','مشاهد','Millions of viewers watched the final.',4],['commercial','noun','إعلان تجاري','There are too many commercials on TV.',4],
+['purchase','verb','يشتري','I purchased a new laptop online.',5],['luxury','noun','رفاهية','A sports car is a luxury.',5],['necessity','noun','ضرورة','Water is a necessity.',5],['spend','verb','ينفق','Don\'t spend all your money.',5],['save','verb','يدّخر','I save some money every month.',5],
+['role','noun','دور','Women play an important role in society.',6],['opportunity','noun','فرصة','Everyone deserves an opportunity.',6],['ability','noun','قدرة','She has the ability to lead.',6],['respect','verb','يحترم','We should respect different opinions.',6],['career','noun','مسار مهني','She chose a career in engineering.',6]);
+BANK.g1.grammar.push(
+QQ('She ___ when I called her.',['was studying','studied','studies','is studying'],'الماضي المستمر لحدث كان جارياً عندما وقع حدث آخر.',1),
+QQ('I have never ___ to Japan.',['been','went','go','going'],'المضارع التام: have + V3، و been هي التصريف الثالث لـ be.',1),
+QQ('Have you ever ___ sushi?',['eaten','ate','eat','eating'],'بعد have/has نستخدم التصريف الثالث V3.',1),
+QQ('He has been waiting ___ two hours.',['for','since','ago','at'],'for مع المدة الزمنية.',2),
+QQ('I\'m tired of ___ the same food.',['eating','eat','to eat','ate'],'صفة + حرف جر + V-ing.',2),
+QQ('This is the hospital ___ I was born.',['where','who','which','whose'],'where للمكان.',2),
+QQ('It\'s cold. I think I ___ close the window.',['will','am going','going','would to'],'will للقرار اللحظي.',3),
+QQ('She\'s a doctor, ___ she?',['isn\'t','is','doesn\'t','wasn\'t'],'السؤال الذيلي يعاكس الجملة: is ← isn\'t.',3),
+QQ('English ___ in many countries.',['is spoken','speaks','is speaking','spoke'],'المبني للمجهول: is + V3.',4),
+QQ('This bag is ___ expensive as that one.',['as','so','than','more'],'as + صفة + as.',4),
+QQ('It is the ___ ad I have ever seen.',['funniest','funnier','most funny','funny'],'التفضيل للصفات القصيرة: the + est.',4),
+QQ('The cake tastes ___ chocolate.',['like','as','alike','so'],'taste like + اسم.',4),
+QQ('They hurt ___ playing football.',['themselves','them','their','theirs'],'الضمير المنعكس لـ they هو themselves.',5),
+QQ('I like tea. — So ___ I.',['do','am','does','did'],'للموافقة على جملة مثبتة بالمضارع: So do I.',5),
+QQ('The cat is hiding ___ the bed.',['under','between','among','at'],'under = تحت.',5),
+QQ('How ___ sugar do you need?',['much','many','a few','several'],'much مع غير المعدود.',6),
+QQ('You ought ___ drink more water.',['to','for','at','by'],'ought to + فعل.',6),
+QQ('I have ___ friends in this city.',['a few','a little','much','little'],'a few مع الجمع المعدود.',6),
+QQ('Please turn ___ the TV. I\'m sleeping.',['off','up','in','at'],'turn off = يطفئ.',6),
+QQ('When I feel stressed, I ___ a walk.',['take','takes','taking','took'],'جملة when مع المضارع البسيط للعادات.',6));
+BANK.g3.grammar.push(
+QQ('I\'ve lost my pen. Can I borrow ___ one?',['another','other','others','the others'],'another + مفرد = واحد آخر.',1),
+QQ('Some people like summer; ___ like winter.',['others','other','another','the other'],'others ضمير جمع.',1),
+QQ('She ___ study hard — she got full marks!',['did','does','do','done'],'emphatic did لتأكيد الماضي.',1),
+QQ('The view from the top was absolutely ___.',['amazing','good','interesting','nice'],'absolutely مع الصفات غير المتدرجة.',1),
+QQ('My grandmother ___ tell us stories every night.',['would','was used','is used to','use'],'would لعادة متكررة في الماضي.',2),
+QQ('It took me weeks to get used to ___ the uniform.',['wearing','wear','wore','worn'],'get used to + V-ing.',2),
+QQ('By the end of this year, I ___ my driving license.',['will have gotten','will get','get','got'],'المستقبل التام قبل وقت محدد.',3),
+QQ('By 8 p.m., she ___ for five hours.',['will have been studying','will study','studies','studied'],'المستقبل التام المستمر مع المدة.',3),
+QQ('As soon as the bell ___, we\'ll leave.',['rings','will ring','rang','ringing'],'بعد as soon as نستخدم المضارع.',3),
+QQ('We won\'t start until everyone ___.',['arrives','will arrive','arrived','arriving'],'بعد until نستخدم المضارع.',3),
+QQ('Not only is the show funny, ___ it is also useful.',['but','and','or','so'],'not only … but also.',4),
+QQ('You can either watch TV ___ read a book.',['or','nor','and','but'],'either … or.',4),
+QQ('This channel is ___ than that one.',['better','gooder','best','more good'],'good ← better ← best.',4),
+QQ('It was late, ___ we went home.',['so','yet','but','or'],'so للنتيجة.',4),
+QQ('___ the rain, the match continued.',['Despite','Although','Because','Unless'],'despite + اسم.',5),
+QQ('Take an umbrella in case it ___.',['rains','will rain','rained','raining'],'in case + مضارع.',5),
+QQ('I\'d prefer ___ at home tonight.',['to stay','staying','stay','stayed'],'would prefer + to + فعل.',5),
+QQ('She saves money so that she ___ travel.',['can','could have','will be','is'],'so that + can للغرض.',5),
+QQ('I\'ll never forget ___ the ocean for the first time.',['seeing','to see','see','saw'],'forget + V-ing لذكرى في الماضي.',6),
+QQ('Don\'t forget ___ your homework.',['to do','doing','do','did'],'forget + to لشيء يجب فعله.',6));
+BANK.g1.topics.push(
+QQ('What is the largest desert in Saudi Arabia?',['the Empty Quarter','the Sahara','the Gobi','the Kalahari'],'الربع الخالي أكبر صحراء في المملكة.',1),
+QQ('Which city will host Expo 2030?',['Riyadh','Dubai','Paris','Tokyo'],'الرياض تستضيف إكسبو 2030.',1),
+QQ('A person who treats teeth is a ___.',['dentist','pilot','chef','lawyer'],'dentist = طبيب أسنان.',2),
+QQ('A person who writes computer programs is a ___.',['programmer','plumber','farmer','tailor'],'programmer = مبرمج.',2),
+QQ('Which is a renewable energy source?',['solar power','oil','coal','gas'],'الطاقة الشمسية متجددة.',3),
+QQ('Saudi Arabia will host the FIFA World Cup in ___.',['2034','2026','2030','2022'],'المملكة تستضيف كأس العالم 2034.',3),
+QQ('What does "recycle" mean?',['use again','throw away','buy more','burn'],'recycle = إعادة التدوير.',4),
+QQ('A short video ad on TV is a ___.',['commercial','résumé','recipe','receipt'],'commercial = إعلان تلفزيوني.',4),
+QQ('Which number calls the Red Crescent ambulance in Saudi Arabia?',['997','123','555','000'],'997 رقم الهلال الأحمر.',5),
+QQ('What should you do first if there is a small fire in the kitchen?',['turn off the stove','open the oven','pour oil on it','leave the door open'],'أطفئي مصدر الحرارة أولاً.',5),
+QQ('Which is NOT a healthy habit?',['eating fast food every day','drinking water','sleeping well','exercising'],'الوجبات السريعة يومياً عادة غير صحية.',6),
+QQ('What can help you relax before an exam?',['deep breathing','drinking energy drinks','staying up all night','skipping meals'],'التنفس العميق يساعد على الهدوء.',6));
+BANK.g3.topics.push(
+QQ('Who founded Microsoft with Paul Allen?',['Bill Gates','Steve Jobs','Mark Zuckerberg','Jeff Bezos'],'بيل غيتس وبول ألين أسّسا مايكروسوفت.',2),
+QQ('The first person to win two Nobel Prizes was ___.',['Marie Curie','Albert Einstein','Isaac Newton','Thomas Edison'],'ماري كوري أول من فاز بجائزتي نوبل.',2),
+QQ('AI stands for ___.',['Artificial Intelligence','Advanced Internet','Automatic Information','Active Interface'],'AI = الذكاء الاصطناعي.',3),
+QQ('Which invention lets us talk to people far away?',['the telephone','the wheel','the compass','the clock'],'الهاتف للتواصل عن بُعد.',3),
+QQ('A program that reports daily events is the ___.',['news','cartoon','sitcom','quiz'],'news = نشرة الأخبار.',4),
+QQ('A person who watches TV is a ___.',['viewer','host','director','actor'],'viewer = مشاهد.',4),
+QQ('Something you really need is a ___.',['necessity','luxury','bargain','gadget'],'necessity = ضرورة.',5),
+QQ('Something expensive that you don\'t need is a ___.',['luxury','necessity','budget','receipt'],'luxury = رفاهية.',5),
+QQ('Women in Saudi Arabia started driving in ___.',['2018','2010','2000','2022'],'بدأت المرأة السعودية القيادة عام 2018.',6),
+QQ('Working together on a project is called ___.',['cooperation','competition','consumption','construction'],'cooperation = التعاون.',1),
+QQ('A person who gives a lot to charity is ___.',['generous','selfish','lazy','rude'],'generous = كريم.',2),
+QQ('Respecting different opinions is part of good ___.',['communication','pollution','population','competition'],'communication = التواصل.',6));
+BANK.g1.reading.push(
+{u:1,title:'From Letters to Emails',text:'In the past, people used to write letters and wait weeks for an answer. Today, we send emails and messages in seconds. Technology has changed the way we communicate. However, some people still enjoy writing letters by hand because they feel more personal.',qs:[QQ('How long did people wait for an answer in the past?',['weeks','seconds','minutes','years'],'النص: wait weeks for an answer.',1),QQ('What has changed the way we communicate?',['technology','letters','stamps','the weather'],'النص: Technology has changed…',1),QQ('Why do some people still write letters?',['They feel more personal.','They are faster.','They are free.','They are easier.'],'النص: they feel more personal.',1)]},
+{u:2,title:'A Day as a Nurse',text:'Noor has been working as a nurse for three years. She starts work at seven in the morning and checks on her patients. She is good at listening and very patient. Although her job is tiring, she loves helping people. She is planning to study more to become a head nurse.',qs:[QQ('How long has Noor been working as a nurse?',['three years','three months','seven years','one year'],'النص: for three years.',2),QQ('What is Noor good at?',['listening','cooking','drawing','driving'],'النص: good at listening.',2),QQ('What is Noor planning to do?',['become a head nurse','stop working','become a pilot','move abroad'],'النص: to become a head nurse.',2)]},
+{u:3,title:'Life in 2050',text:'Many experts predict that life in 2050 will be very different. Cars will drive themselves, and robots will help us at home. People will be working from home more often. Some scientists think we will even have hotels on the Moon. Of course, nobody knows the future for sure.',qs:[QQ('What will cars do in 2050?',['drive themselves','fly to Mars','use more fuel','disappear'],'النص: Cars will drive themselves.',3),QQ('Where will people work more often?',['from home','in factories','on farms','in banks'],'النص: working from home more often.',3),QQ('What do some scientists think?',['We will have hotels on the Moon.','Robots will disappear.','Cars will be slower.','People will stop working.'],'النص: hotels on the Moon.',3)]},
+{u:6,title:'Exam Stress',text:'Many students feel nervous before exams. Doctors say a little stress is normal, but too much can be harmful. To feel better, you should sleep well, eat healthy food, and take short breaks while studying. You\'d better avoid drinking too much coffee, and you ought to ask for help if you feel worried.',qs:[QQ('What do doctors say about a little stress?',['It is normal.','It is dangerous.','It is rare.','It is fun.'],'النص: a little stress is normal.',6),QQ('What should you do while studying?',['take short breaks','drink lots of coffee','study all night','skip meals'],'النص: take short breaks.',6),QQ('What should you do if you feel worried?',['ask for help','stay alone','stop studying','drink coffee'],'النص: ask for help.',6)]});
+BANK.g3.reading.push(
+{u:2,title:'A Generous Heart',text:'When she was a student, Layla used to volunteer at a hospital every weekend. She was used to working long hours, so she became a successful doctor. Today, she runs a charity that provides free medical care to poor families. Many young people say that Layla has inspired them to help others.',qs:[QQ('What did Layla use to do as a student?',['volunteer at a hospital','work in a bank','teach English','sell clothes'],'النص: used to volunteer at a hospital.',2),QQ('What does Layla\'s charity provide?',['free medical care','free cars','free phones','free holidays'],'النص: free medical care.',2),QQ('How has Layla affected young people?',['She has inspired them to help others.','She has given them jobs.','She has taught them to drive.','She has built them houses.'],'النص: inspired them to help others.',2)]},
+{u:3,title:'Smart Glasses',text:'Engineers are developing smart glasses that can translate signs and conversations instantly. By 2035, experts believe, many travelers will have replaced their phones with these devices. However, some people worry about privacy, because the glasses can record everything you see.',qs:[QQ('What can the smart glasses do?',['translate signs and conversations','cook food','drive cars','clean houses'],'النص: translate signs and conversations.',3),QQ('What will many travelers have done by 2035?',['replaced their phones with the glasses','stopped traveling','bought new cars','learned ten languages'],'النص: will have replaced their phones.',3),QQ('Why do some people worry?',['because of privacy','because of the price','because of the color','because of the weight'],'النص: worry about privacy.',3)]},
+{u:4,title:'Reality Shows',text:'Reality shows are popular all over the world. Not only do they entertain viewers, but they also make ordinary people famous. However, critics say that some shows are not as real as they seem, because producers often plan what happens. Viewers should watch them with a critical eye.',qs:[QQ('What do reality shows do besides entertaining viewers?',['make ordinary people famous','teach science','sell cars','report the news'],'النص: make ordinary people famous.',4),QQ('What do critics say?',['Some shows are not as real as they seem.','They are too short.','They are boring.','They are expensive.'],'النص: not as real as they seem.',4),QQ('How should viewers watch them?',['with a critical eye','all day long','only at night','without thinking'],'النص: with a critical eye.',4)]},
+{u:6,title:'Girls in Science',text:'In the past, few girls studied science or engineering because of stereotypes. Now that more schools encourage girls, the number of female engineers is growing quickly. In Saudi Arabia, women are working in fields like space, medicine, and technology. Experts say that talent does not depend on gender, but on opportunity and hard work.',qs:[QQ('Why did few girls study science in the past?',['because of stereotypes','because it was easy','because of money','because of the weather'],'النص: because of stereotypes.',6),QQ('What is growing quickly?',['the number of female engineers','the price of books','the number of schools','TV shows'],'النص: the number of female engineers is growing.',6),QQ('What does talent depend on?',['opportunity and hard work','gender','age','luck'],'النص: on opportunity and hard work.',6)]});
+const SYNANT={
+g1:{syn:[['big','large'],['happy','glad'],['begin','start'],['fast','quick'],['smart','clever'],['finish','end'],['easy','simple'],['help','assist'],['choose','select'],['small','little'],['buy','purchase'],['angry','mad'],['job','work'],['look','see'],['gift','present']],
+ ant:[['hot','cold'],['cheap','expensive'],['safe','dangerous'],['healthy','unhealthy'],['old','modern'],['early','late'],['strong','weak'],['remember','forget'],['arrive','leave'],['success','failure'],['always','never'],['polite','rude'],['buy','sell'],['careful','careless'],['open','close']]},
+g3:{syn:[['enormous','huge'],['rapid','fast'],['assist','help'],['purchase','buy'],['obtain','get'],['reduce','decrease'],['famous','well-known'],['brave','courageous'],['intelligent','clever'],['essential','necessary'],['ancient','very old'],['invent','create'],['donate','give'],['benefit','advantage'],['respond','reply']],
+ ant:[['necessity','luxury'],['equality','inequality'],['generous','selfish'],['increase','decrease'],['accept','refuse'],['ancient','modern'],['success','failure'],['include','exclude'],['victory','defeat'],['permanent','temporary'],['innocent','guilty'],['save','spend'],['strength','weakness'],['optimistic','pessimistic'],['import','export']]}};
+const EVENTS=[
+{name:'Spelling Bee 🐝',ar:'تحدي الإملاء: استمعي واكتبي الكلمة صحيحة',type:'type'},
+{name:'Grammar Marathon 🏃‍♀️',ar:'ماراثون القواعد: أسئلة متتالية من كل الوحدات',type:'grammar'},
+{name:'Word Hunt 🔎',ar:'صيد الكلمات: مفردات ومرادفات وأضداد',type:'vocab'},
+{name:'Sentence Master 🧩',ar:'سيدة الجمل: رتّبي الكلمات بأسرع وقت',type:'order'},
+{name:'True or False Blitz ⚡',ar:'صح أم خطأ بسرعة البرق',type:'tf'},
+{name:'Fix It! 🛠️',ar:'أصلحي الخطأ: اكتشفي الأخطاء وصححيها',type:'error'}];
+
+/* ---------- التجديد الأسبوعي (يبدأ كل أحد) ---------- */
 const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const sshuf=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const cycle=()=>Math.floor(dayNum()/2);
+const cycle=()=>Math.floor((dayNum()+4)/7);
 const rot=(arr,seed,c,n)=>{n=Math.min(n,arr.length);const o=sshuf(arr,rng(seed)),s=(c*n)%o.length;return o.concat(o).slice(s,s+n)};
-function cycleLeft(){const d=new Date('2026-01-01T00:00');d.setDate(d.getDate()+(cycle()+1)*2);return d-new Date()}
+function cycleLeft(){const d=new Date('2026-01-01T00:00');d.setDate(d.getDate()+(cycle()+1)*7-4);return d-new Date()}
 const cycWords=(g,n)=>rot(WORDS[g],g==='g1'?11:13,cycle(),n);
-function genVocab(g,n,salt){const r=rng(cycle()*31+(salt||0)),all=WORDS[g];return cycWords(g,n).map((w,i)=>{const oth=sshuf(all.filter(x=>x[0]!==w[0]),r).slice(0,3),t=(i+cycle()+(salt||0))%3;
+const QX=(o)=>Object.assign({a:0},o);
+function genVocab(g,n,salt){const r=rng(cycle()*31+(salt||0)),all=WORDS[g];return rot(WORDS[g],(g==='g1'?11:13)+(salt||0),cycle(),n).map((w,i)=>{const oth=sshuf(all.filter(x=>x[0]!==w[0]&&x[2]!==w[2]),r).slice(0,3),t=(i+cycle()+(salt||0))%3;
  if(t===0)return QQ(`What does "${w[0]}" mean?`,[w[2],...oth.map(x=>x[2])],`${w[0]} تعني ${w[2]}.`,w[4]);
  if(t===1)return QQ(`Choose the English word for "${w[2]}":`,[w[0],...oth.map(x=>x[0])],`${w[2]} = ${w[0]}.`,w[4]);
  const re=new RegExp(w[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i');return QQ(w[3].replace(re,'___'),[w[0],...oth.map(x=>x[0])],`${w[0]} تعني ${w[2]}.`,w[4])})}
-function autoComps(g){const c=cycle(),B=BANK[g],k=g==='g1'?1:3,p=B.reading[c%B.reading.length];
- return [{id:`auto_${g}_${c}_v`,grade:g,type:'vocab',title:'مفردات اليومين',sec:20,auto:1,qs:genVocab(g,6,0)},
- {id:`auto_${g}_${c}_g`,grade:g,type:'grammar',title:'قواعد اليومين',sec:25,auto:1,qs:rot(B.grammar,20+k,c,6)},
- {id:`auto_${g}_${c}_t`,grade:g,type:'topics',title:'مواضيع الوحدات',sec:20,auto:1,qs:rot(B.topics,40+k,c,5)},
- {id:`auto_${g}_${c}_r`,grade:g,type:'reading',title:`قراءة اليومين · Unit ${p.u}: ${p.title}`,sec:30,auto:1,passage:p.text,qs:p.qs},
- {id:`auto_${g}_${c}_s`,grade:g,type:'speed',title:'سرعة اليومين ⚡',sec:10,auto:1,qs:sshuf(genVocab(g,3,7).concat(rot(B.grammar,60+k,c,3),rot(B.topics,80+k,c,2)),rng(c*5+k))}]}
+const fill=q=>q.q.replace('___',q.o[0]);
+function sentences(g){const s=WORDS[g].map(w=>({t:w[3],u:w[4]})).concat(BANK[g].grammar.filter(q=>!/[→"]/.test(q.q)).map(q=>({t:fill(q),u:+(q.e.match(/Unit (\d)/)||[])[1]||0})));return s.filter(x=>{const n=x.t.split(' ').length;return n>=4&&n<=10})}
+function genOrder(g,n,salt){const r=rng(cycle()*17+(salt||0));return rot(sentences(g),70+(salt||0)+(g==='g1'?1:3),cycle(),n).map(s=>{const w=s.t.split(' ');let ch=sshuf(w,r);if(ch.join(' ')===s.t)ch=ch.slice(1).concat(ch[0]);return {k:'order',q:'رتّبي الكلمات لتكوين جملة صحيحة:',w:s.t,ch,e:'الجملة الصحيحة: '+s.t+(s.u?' (Unit '+s.u+')':'')}})}
+function genSpell(g,n,salt){return rot(WORDS[g],90+(salt||0)+(g==='g1'?1:3),cycle(),n).map(w=>({k:'type',q:'استمعي إلى الكلمة ثم اكتبيها بالإنجليزية:',say:w[0],ans:w[0],hint:w[2],e:`${w[0]} تعني ${w[2]}: ${w[3]} (Unit ${w[4]})`}))}
+function genSynAnt(g,n,salt){const r=rng(cycle()*13+(salt||0)),S=SYNANT[g],out=[];const ps=rot(S.syn.map(p=>['syn',p]).concat(S.ant.map(p=>['ant',p])),110+(salt||0)+(g==='g1'?1:3),cycle(),n);
+ for(const [t,p] of ps){const pool=(t==='syn'?S.syn:S.ant).filter(x=>x!==p).map(x=>x[1]).filter(x=>x!==p[1]);out.push(QQ(`Choose the ${t==='syn'?'synonym':'opposite'} of "${p[0]}":`,[p[1],...sshuf(pool,r).slice(0,3)],`${t==='syn'?'مرادف':'عكس'} ${p[0]} هو ${p[1]}.`))}return out}
+function genError(g,n,salt){return rot(BANK[g].grammar.filter(q=>!/[→"]/.test(q.q)),130+(salt||0)+(g==='g1'?1:3),cycle(),n).map(q=>QQ(`Find the mistake and choose the correct word:\n"${q.q.replace('___','[ '+q.o[1]+' ]')}"`,q.o.slice(),'الصواب: '+fill(q)+' — '+q.e))}
+function genTF(g,n,salt){const r=rng(cycle()*7+(salt||0)),out=[];const ws=rot(WORDS[g],150+(salt||0),cycle(),Math.ceil(n/2)),gs=rot(BANK[g].grammar.filter(q=>!/[→"]/.test(q.q)),170+(salt||0),cycle(),Math.floor(n/2));
+ ws.forEach((w,i)=>{const tr=r()<.5,o=WORDS[g].filter(x=>x[0]!==w[0])[Math.floor(r()*(WORDS[g].length-1))];out.push({q:`"${w[0]}" means "${tr?w[2]:o[2]}".`,o:['True ✔','False ✘'],a:tr?0:1,fixed:1,e:`${w[0]} تعني ${w[2]}.`})});
+ gs.forEach(q=>{const tr=r()<.5;out.push({q:`Is this sentence correct?\n"${tr?fill(q):q.q.replace('___',q.o[1])}"`,o:['True ✔','False ✘'],a:tr?0:1,fixed:1,e:'الصحيح: '+fill(q)})});return sshuf(out,r)}
+function eventOf(){return EVENTS[cycle()%EVENTS.length]}
+function eventQs(g){const t=eventOf().type;return t==='type'?genSpell(g,10,5):t==='grammar'?rot(BANK[g].grammar,200,cycle(),12):t==='order'?genOrder(g,8,5):t==='tf'?genTF(g,14,5):t==='error'?genError(g,10,5):genVocab(g,6,9).concat(genSynAnt(g,6,9))}
+function autoComps(g){const c=cycle(),B=BANK[g],k=g==='g1'?1:3,p=B.reading[c%B.reading.length],ev=eventOf(),id=x=>`w_${g}_${c}_${x}`;
+ return [
+ {id:id('ev'),grade:g,type:'event',grp:'ev',title:'فعالية الأسبوع: '+ev.name,sub:ev.ar,sec:ev.type==='type'?30:ev.type==='order'?40:15,auto:1,mult:2,qs:eventQs(g)},
+ {id:id('v'),grade:g,type:'vocab',grp:'w',title:'مفردات الأسبوع',sec:20,auto:1,qs:genVocab(g,8,0)},
+ {id:id('g'),grade:g,type:'grammar',grp:'w',title:'قواعد الأسبوع',sec:25,auto:1,qs:rot(B.grammar,20+k,c,8)},
+ {id:id('t'),grade:g,type:'topics',grp:'w',title:'مواضيع وثقافة',sec:20,auto:1,qs:rot(B.topics,40+k,c,6)},
+ {id:id('r'),grade:g,type:'reading',grp:'w',title:`قراءة الأسبوع · Unit ${p.u}: ${p.title}`,sec:30,auto:1,passage:p.text,qs:p.qs},
+ {id:id('r2'),grade:g,type:'reading',grp:'w',title:`قراءة إضافية · Unit ${B.reading[(c+5)%B.reading.length].u}: ${B.reading[(c+5)%B.reading.length].title}`,sec:30,auto:1,passage:B.reading[(c+5)%B.reading.length].text,qs:B.reading[(c+5)%B.reading.length].qs},
+ {id:id('o'),grade:g,type:'order',grp:'s',title:'ترتيب الجمل',sec:40,auto:1,qs:genOrder(g,6,0)},
+ {id:id('sp'),grade:g,type:'type',grp:'s',title:'الإملاء والاستماع',sec:30,auto:1,qs:genSpell(g,6,0)},
+ {id:id('sa'),grade:g,type:'synant',grp:'s',title:'مرادفات وأضداد',sec:15,auto:1,qs:genSynAnt(g,8,0)},
+ {id:id('er'),grade:g,type:'error',grp:'s',title:'اكتشفي الخطأ',sec:25,auto:1,qs:genError(g,6,0)},
+ {id:id('tf'),grade:g,type:'tf',grp:'s',title:'صح أم خطأ',sec:10,auto:1,qs:genTF(g,10,0)},
+ {id:id('s'),grade:g,type:'speed',grp:'s',title:'تحدي السرعة ⚡',sec:10,auto:1,qs:sshuf(genVocab(g,4,7).concat(rot(B.grammar,60+k,c,4),rot(B.topics,80+k,c,2)),rng(c*5+k))}]}
 const allComps=g=>autoComps(g).concat(D.comps.filter(c=>c.grade===g));
 const GRAM={
 g1:[['Present Perfect vs Past','have/has + V3 · V2','المضارع التام لحدث مستمر الأثر (since/for)، والماضي البسيط لوقت محدد (yesterday/last year). · Unit 1','The Kingdom has changed a lot since 1932.'],['Past Progressive + when','was/were + V-ing … when + V2','حدث مستمر في الماضي قطعه حدث آخر. · Unit 1','I was studying when the lights went out.'],['Present Perfect Progressive','have/has been + V-ing','حدث بدأ في الماضي وما زال مستمراً، مع التركيز على المدة. · Unit 2','She has been working here for five years.'],['Future Forms','will · be going to · will be + V-ing','will للتوقع، going to للخطة أو الدليل، والمستقبل المستمر لحدث سيكون جارياً. · Unit 3','This time tomorrow, I will be flying to Abha.'],['The Passive','am/is/are/was/were + V3','نركّز على الحدث لا على الفاعل. · Unit 4','Plastic was invented in the 1900s.'],['Comparisons','-er than · more … than · as … as','للمقارنة بين شيئين أو المساواة بينهما. · Unit 4','This ad is as funny as that one.'],['Reflexive Pronouns · so/neither','myself, herself … · So do I / Neither do I','الفعل يقع على الفاعل نفسه، والموافقة على المثبت والمنفي. · Unit 5','I don\'t like spiders. — Neither do I.'],['Giving Advice','should · ought to · had better','للنصيحة، و had better أقوى وفيها تحذير. · Unit 6','You\'d better see a doctor.']],
@@ -416,7 +553,7 @@ const TAHSILI=[
 {q:'We have lived here ___ five years.',o:['for','since','ago','during'],a:0,e:'for مع المدة الزمنية، since مع نقطة البداية.'}];
 const SHOP=[['Future Linguist',50,'🌍'],['English Star',80,'⭐'],['Word Wizard',100,'🪄'],['Grammar Queen',120,'👑'],['Vocab Master',120,'📚'],['Reading Rockstar',150,'🎸']];
 const BADGES=[['🌱','أول مشاركة',s=>s.history.length>0],['🔥','سلسلة 3 أيام',s=>(s.streakMax||0)>=3],['🎯','علامة كاملة',s=>s.history.some(x=>x.score===x.total)],['🏆','5 مسابقات',s=>s.history.length>=5],['⚔️','فازت بتحدٍّ',s=>(s.wins||0)>0],['🎤','نطق ممتاز',s=>(s.pron||[]).length>0],['👑','نجمة المجلة',s=>(s.magCount||0)>0]];
-const TYPES={topics:['🌍','مواضيع وثقافة'],vocab:['📚','مفردات'],grammar:['✏️','قواعد'],speed:['⚡','تحدي السرعة'],reading:['📖','قراءة']};
+const TYPES={event:['🎉','فعالية · نقاط ×2'],order:['🧩','ترتيب الجمل'],type:['🎧','إملاء واستماع'],synant:['🔁','مرادفات وأضداد'],error:['🛠️','اكتشفي الخطأ'],tf:['✅','صح أم خطأ'],topics:['🌍','مواضيع وثقافة'],vocab:['📚','مفردات'],grammar:['✏️','قواعد'],speed:['⚡','تحدي السرعة'],reading:['📖','قراءة']};
 const MAG_TITLES=['English Star 🌟','Vocab Master 📚','Grammar Queen 👑'];
 
 /* ---------- البيانات التجريبية ---------- */
@@ -544,7 +681,7 @@ R.home=()=>{const s=me(),g=s?s.grade:'g1',st=D.students,answered=st.reduce((a,x)
  <div class="card row" style="margin-top:22px"><span class="av" style="width:48px;height:48px;font-size:22px">👩‍🏫</span><div style="flex:1"><b>${h(INIT())}</b><div>إعداد وإشراف: المعلمة ${h(TEACHER())}</div><div class="small mut">معلمة اللغة الإنجليزية · ${h(S().school||'')}</div></div></div><p class="small mut" style="margin-top:12px">${Store.mode==='cloud'?'☁️ متصلة بالسحابة: بيانات جميع الطالبات مشتركة.':'💾 وضع التجربة: البيانات محفوظة على هذا الجهاز، والأسماء الحالية تجريبية.'}</p>`;tickCd()};
 function tickCd(){const el=$('cd');if(!el)return;const t=new Date(S().nextComp||nextThu())-new Date();if(t<=0){el.textContent='الآن! 🎉';return}const d=Math.floor(t/864e5),hh=Math.floor(t/36e5)%24,mm=Math.floor(t/6e4)%60,ss=Math.floor(t/1e3)%60;el.textContent=(d?d+'d ':'')+pad(hh)+':'+pad(mm)+':'+pad(ss)}
 setInterval(tickCd,1000);
-function gradePool(g){return allComps(g).filter(c=>!c.passage).flatMap(c=>c.qs).concat(g==='g3'?TAHSILI:[])}
+function gradePool(g){return allComps(g).filter(c=>!c.passage).flatMap(c=>c.qs).filter(q=>!q.k&&!q.fixed).concat(g==='g3'?TAHSILI:[])}
 function dailyQ(g){const p=gradePool(g);return p.length?p[dayNum()%p.length]:TAHSILI[0]}
 
 R.login=()=>{const s=me();$('v-login').innerHTML=`<div class="card" style="max-width:520px;margin:10px auto;display:grid;gap:14px">
@@ -570,17 +707,18 @@ R.learn=()=>{const s=me();const g=UI.lg||(s?s.grade:'g1');UI.lg=g;const W=cycWor
  <p class="mut small" style="margin:0 0 6px">${g==='g1'?'Mega Goal 1':'Mega Goal 3'} · الفصل الدراسي الأول</p><div class="row" style="gap:6px;margin-bottom:14px">${UNITS[g].map((u,i)=>`<span class="pill en">${i+1}. ${h(u)}</span>`).join('')}</div><div class="wod"><span class="small" style="opacity:.9">✨ كلمة اليوم · Word of the Day</span><div class="w">${h(w[0])}</div><div><span class="pill" style="background:#ffffff30;color:#fff">${h(w[1])}</span> <b style="font-size:20px">${h(w[2])}</b></div><div class="ex">"${h(w[3])}"</div>
  <div class="row"><button class="btn s sm" data-act="say" data-t="${h(w[0]+'. '+w[3])}" data-a="en-US">🔊 أمريكي</button><button class="btn s sm" data-act="say" data-t="${h(w[0]+'. '+w[3])}" data-a="en-GB">🔊 بريطاني</button><button class="btn g sm" data-act="mic" data-t="${h(w[0])}" data-o="wodRes">🎤 قيّمي نطقي</button></div><div class="res" id="wodRes" aria-live="polite"></div></div>
  <h2 class="h2">💊 قواعد في كبسولة</h2><div class="caps">${GRAM[g].map(c=>`<button class="cap" data-act="flip"><b class="en" style="text-align:right;font-size:18px">${h(c[0])}</b><span class="f">${h(c[1])}</span><span class="hint small mut">اضغطي لرؤية الشرح والمثال 👆</span><span class="back"><span>${h(c[2])}</span><span class="en" style="text-align:left;font-weight:600;color:var(--vi)">${h(c[3])}</span></span></button>`).join('')}</div>
- <h2 class="h2">🎤 مدرب النطق · كلمات اليومين</h2><p class="mut small" style="margin-top:0">استمعي، ثم اضغطي 🎤 وانطقي الكلمة. كل كلمة تنطقينها بإتقان تمنحك 3 نجوم.</p><div class="list words">${W.map((x,i)=>`<div class="li" style="flex-wrap:wrap"><span class="grow"><span class="en">${h(x[0])}</span> <span class="mut small">— ${h(x[2])} · Unit ${x[4]}</span><div class="res small" id="pr${i}" aria-live="polite"></div></span><button class="btn s sm" data-act="say" data-t="${h(x[0])}" data-a="en-US" aria-label="نطق أمريكي">🇺🇸</button><button class="btn s sm" data-act="say" data-t="${h(x[0])}" data-a="en-GB" aria-label="نطق بريطاني">🇬🇧</button><button class="btn g sm" data-act="mic" data-t="${h(x[0])}" data-o="pr${i}" aria-label="قيّمي نطقي">🎤</button></div>`).join('')}</div>
+ <h2 class="h2">🎤 مدرب النطق · كلمات الأسبوع</h2><p class="mut small" style="margin-top:0">استمعي، ثم اضغطي 🎤 وانطقي الكلمة. كل كلمة تنطقينها بإتقان تمنحك 3 نجوم.</p><div class="list words">${W.map((x,i)=>`<div class="li" style="flex-wrap:wrap"><span class="grow"><span class="en">${h(x[0])}</span> <span class="mut small">— ${h(x[2])} · Unit ${x[4]}</span><div class="res small" id="pr${i}" aria-live="polite"></div></span><button class="btn s sm" data-act="say" data-t="${h(x[0])}" data-a="en-US" aria-label="نطق أمريكي">🇺🇸</button><button class="btn s sm" data-act="say" data-t="${h(x[0])}" data-a="en-GB" aria-label="نطق بريطاني">🇬🇧</button><button class="btn g sm" data-act="mic" data-t="${h(x[0])}" data-o="pr${i}" aria-label="قيّمي نطقي">🎤</button></div>`).join('')}</div>
  <h2 class="h2">💬 تعابير وأفعال مركّبة</h2><div class="list">${IDIOMS.map(x=>`<div class="li idm"><button class="btn s sm" data-act="say" data-t="${h(x[0]+'. '+x[2])}" aria-label="استمعي">🔊</button><span><span class="en">${h(x[0])}</span> — <b>${h(x[1])}</b><div class="en small mut" style="text-align:right">${h(x[2])}</div></span></div>`).join('')}</div>
  ${g==='g3'?`<h2 class="h2">🎓 ركن التحصيلي</h2><div class="tah"><b style="font-size:18px">تدريب مركّز على أسئلة التحصيلي في الإنجليزي</b><span>${TAHSILI.length} أسئلة في المفردات والقواعد واكتشاف الخطأ، مع شرح كل إجابة. تكسبين نجمتين لكل إجابة صحيحة مرة واحدة يومياً.</span><div class="row"><button class="btn p" data-act="tahsili">ابدئي التدريب</button></div></div>`:''}`};
 
 R.arena=()=>{const s=me(),g=s?s.grade:'g1',cs=allComps(g),lh=Math.ceil(cycleLeft()/36e5);
  const mates=s?D.students.filter(x=>x.grade===g&&x.id!==s.id):[];const pend=s?D.challenges.filter(c=>c.to===s.id&&c.status==='pending'):[];
  const mine=s?D.challenges.filter(c=>(c.from===s.id||c.to===s.id)).sort((a,b)=>b.ts-a.ts).slice(0,5):[];
- $('v-arena').innerHTML=`<h2 class="h2" style="margin-top:4px">🚀 ساحة المسابقات · ${GR[g]}</h2><div class="card row" style="margin-bottom:14px;background:linear-gradient(135deg,#e3fbf6,#fde8f1);color:#4a1438"><span style="font-size:26px">🔄</span><span style="flex:1 1 200px">أسئلة جديدة كل يومين في المفردات والقواعد والمواضيع والقراءة. التجديد القادم خلال <b>${lh} ساعة</b>.</span></div>${s?'':'<div class="card row" style="justify-content:space-between;margin-bottom:14px"><span>سجّلي دخولك لتُحسب نقاطك ويظهر اسمك في الصدارة.</span><button class="btn p sm" data-go="login">دخول</button></div>'}
- <div class="grid">${cs.length?cs.map(c=>{const t=TYPES[c.type]||TYPES.vocab,pl=s&&s.history.find(x=>x.c===c.id);return `<div class="comp"><div class="row"><span class="ic">${t[0]}</span><div style="flex:1"><b style="font-size:17px">${h(c.title)}</b> ${c.auto?'<span class="pill">🔄 يتجدد</span>':'<span class="pill gold">من المعلمة</span>'}<div class="small mut">${t[1]} · ${c.qs.length} أسئلة · ⏱️ ${c.sec} ث للسؤال</div></div></div>
+ $('v-arena').innerHTML=`<h2 class="h2" style="margin-top:4px">🚀 ساحة المسابقات · ${GR[g]}</h2>${(()=>{const ev=eventOf(),ld=Math.floor(cycleLeft()/864e5),lhh=Math.floor(cycleLeft()/36e5)%24;return `<div class="evb"><span class="pill" style="justify-self:start;background:#fff">🎉 فعالية الأسبوع · نقاط مضاعفة ×2</span><b class="en" style="font-size:24px;text-align:right">${h(ev.name)}</b><span>${h(ev.ar)}</span><span class="small">🔄 تتجدد كل الأسئلة والفعالية كل أسبوع (يوم الأحد) · المتبقي: <b>${ld} يوم و${lhh} ساعة</b></span></div>`})()}${s?'':'<div class="card row" style="justify-content:space-between;margin-bottom:14px"><span>سجّلي دخولك لتُحسب نقاطك ويظهر اسمك في الصدارة.</span><button class="btn p sm" data-go="login">دخول</button></div>'}
+ ${(()=>{const card=c=>{const t=TYPES[c.type]||TYPES.vocab,pl=s&&s.history.find(x=>x.c===c.id);return `<div class="comp"><div class="row"><span class="ic">${t[0]}</span><div style="flex:1"><b style="font-size:17px">${h(c.title)}</b> ${c.auto?'<span class="pill">🔄 يتجدد</span>':'<span class="pill gold">من المعلمة</span>'}<div class="small mut">${t[1]} · ${c.qs.length} أسئلة · ⏱️ ${c.sec} ث للسؤال</div></div></div>
   ${pl?`<div class="row"><span class="pill">نتيجتك ${pl.score}/${pl.total}</span><span class="pill gold">+${pl.pts} ⭐</span></div>`:''}
-  <div class="row"><button class="btn ${pl?'s':'p'} sm" data-act="play" data-id="${h(c.id)}">${pl?'🔁 تدريب بدون نقاط':'▶️ ابدئي'}</button><button class="btn s sm" data-act="compBoard" data-id="${h(c.id)}">🏆 الترتيب</button></div></div>`}).join(''):'<div class="empty">لا توجد مسابقات لهذا الصف بعد.</div>'}</div>
+  <div class="row"><button class="btn ${pl?'s':'p'} sm" data-act="play" data-id="${h(c.id)}">${pl?'🔁 تدريب بدون نقاط':'▶️ ابدئي'}</button><button class="btn s sm" data-act="compBoard" data-id="${h(c.id)}">🏆 الترتيب</button></div></div>`};const G=[['ev','🎉 فعالية الأسبوع'],['w','📅 مسابقات الأسبوع'],['s','🧠 المهارات'],[undefined,'👩‍🏫 من المعلمة']];
+ return G.map(([k,l])=>{const list=cs.filter(c=>c.grp===k);return list.length?`<div class="grp">${l}</div><div class="grid">${list.map(card).join('')}${k==='s'?`<div class="comp"><div class="row"><span class="ic">🃏</span><div style="flex:1"><b style="font-size:17px">لعبة التوصيل</b> <span class="pill">🔄 يتجدد</span><div class="small mut">صِلي كل كلمة بمعناها · 6 أزواج</div></div></div>${s&&s.matchW===cycle()?'<span class="pill gold">أنهيتِها هذا الأسبوع ✔</span>':''}<div class="row"><button class="btn p sm" data-act="match">▶️ العبي</button></div></div>`:''}</div>`:''}).join('')})()}
  <h2 class="h2">⚔️ تحدي الصديقات</h2><div class="ch">
   ${pend.map(c=>`<div class="row" style="justify-content:space-between;background:#ffffffa0;border-radius:14px;padding:10px"><span>تحدّتكِ <b>${h(short(c.fromName))}</b> في 5 أسئلة!</span><button class="btn p sm" data-act="acceptCh" data-id="${h(c.id)}">قبول التحدي</button></div>`).join('')}
   <b>اختاري زميلة من ${GR[g]} وتحدّيها في 5 أسئلة سريعة. الفائزة تكسب 30 نجمة!</b>
@@ -641,18 +779,29 @@ R.admin=()=>{if(!ADMIN){$('v-admin').innerHTML=`<div class="card" style="max-wid
 let Q=null;
 function stopTimer(){if(Q&&Q.tm){clearInterval(Q.tm);Q.tm=null}}
 function startQuiz(o){Q={i:0,correct:0,pts:0,...o};qRender()}
-function qRender(){stopTimer();const q=Q.qs[Q.i];Q.order=shuffle(q.o.map((_,k)=>k));Q.locked=false;
+function qRender(){stopTimer();const q=Q.qs[Q.i];Q.locked=false;Q.built=[];Q.order=q.o?(q.fixed?q.o.map((_,k)=>k):shuffle(q.o.map((_,k)=>k))):[];
+ let body='';
+ if(q.k==='order')body=`<div class="qt" style="font-family:Tajawal;direction:rtl;text-align:right">${h(q.q)}</div><div class="built" id="built"><span class="mut small">اضغطي الكلمات بالترتيب الصحيح…</span></div><div class="chips" id="chips">${q.ch.map((w,i)=>`<button class="chip en" data-act="chip" data-i="${i}">${h(w)}</button>`).join('')}</div><div class="row"><button class="btn s sm" data-act="chipReset">↺ إعادة</button><button class="btn p" style="flex:1" data-act="chkOrder">تحقّقي ✔</button></div>`;
+ else if(q.k==='type')body=`<div class="qt" style="font-family:Tajawal;direction:rtl;text-align:right">${h(q.q)}</div><div class="row"><button class="btn g" data-act="say" data-t="${h(q.say)}" data-a="en-US">🔊 استمعي</button><button class="btn s sm" data-act="say" data-t="${h(q.say)}" data-a="en-GB">🇬🇧</button><span class="mut small">تلميح: ${h(q.hint)}</span></div><form id="typeF" class="row"><input id="typeI" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type the word" style="flex:1 1 180px;font-family:Poppins"><button class="btn p">تحقّقي ✔</button></form>`;
+ else body=`<div class="qt">${h(q.q)}</div><div class="opts">${Q.order.map(k=>`<button class="opt" data-act="ans" data-k="${k}">${h(q.o[k])}</button>`).join('')}</div>`;
  $('v-play').innerHTML=`<div class="row" style="justify-content:space-between;margin:4px 0 12px"><h2 style="font-size:22px">${h(Q.title)}</h2><button class="btn s sm" data-act="quit">خروج</button></div>
- <div class="qbox"><div class="qtop"><span>سؤال ${Q.i+1} من ${Q.qs.length}</span><span>✅ ${Q.correct}${Q.scored?` · ⭐ ${Q.pts}`:''}</span><span id="qs" class="en">${Q.sec}s</span></div>
+ <div class="qbox"><div class="qtop"><span>سؤال ${Q.i+1} من ${Q.qs.length}</span><span>✅ ${Q.correct}${Q.scored?` · ⭐ ${Q.pts}`:''}${Q.mult>1?' · ×'+Q.mult:''}</span><span id="qs" class="en">${Q.sec}s</span></div>
  <div class="timer" id="tb"><i style="width:100%"></i></div>${Q.passage?`<details class="passage" ${Q.i===0?'open':''}><summary style="cursor:pointer;font-family:Tajawal;direction:rtl;text-align:right;font-weight:700">📖 نص القراءة</summary>${h(Q.passage)}</details>`:''}
- <div class="qt">${h(q.q)}</div><div class="opts">${Q.order.map(k=>`<button class="opt" data-act="ans" data-k="${k}">${h(q.o[k])}</button>`).join('')}</div><div id="fbx" aria-live="polite"></div></div>`;
- show('play');Q.t0=Date.now();Q.tm=setInterval(()=>{const left=Math.max(0,Q.sec-(Date.now()-Q.t0)/1000),tb=$('tb');if(!tb){stopTimer();return}tb.firstChild.style.width=(left/Q.sec*100)+'%';tb.classList.toggle('low',left<Q.sec*.3);$('qs').textContent=Math.ceil(left)+'s';if(left<=0)qAnswer(-1)},100)}
-function qAnswer(k){if(!Q||Q.locked)return;Q.locked=true;stopTimer();const q=Q.qs[Q.i],ok=k===q.a,el=(Date.now()-Q.t0)/1000;let gain=0;
- if(ok){Q.correct++;gain=10+Math.max(0,Math.round(5*(1-el/Q.sec)));if(Q.scored)Q.pts+=gain;confetti()}beep(ok);
- document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const kk=+b.dataset.k;if(kk===q.a)b.classList.add('ok');else if(kk===k)b.classList.add('no')});
+ ${body}<div id="fbx" aria-live="polite"></div></div>`;
+ show('play');if(q.k==='type'){setTimeout(()=>{const i=$('typeI');if(i)i.focus()},50)}
+ Q.t0=Date.now();Q.tm=setInterval(()=>{const left=Math.max(0,Q.sec-(Date.now()-Q.t0)/1000),tb=$('tb');if(!tb){stopTimer();return}tb.firstChild.style.width=(left/Q.sec*100)+'%';tb.classList.toggle('low',left<Q.sec*.3);$('qs').textContent=Math.ceil(left)+'s';if(left<=0)qAnswer(-1)},100)}
+const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9' ]/g,'').replace(/\s+/g,' ').trim();
+function qAnswer(k){if(!Q||Q.locked)return;const q=Q.qs[Q.i];
+ if(q.k==='order'){const t=k<0?'':Q.built.map(i=>q.ch[i]).join(' ');return qResolve(k>=0&&norm(t)===norm(q.w),q.w,k<0)}
+ if(q.k==='type'){const v=k<0?'':($('typeI')?.value||'');if(k>=0&&!v.trim()){toast('اكتبي الكلمة أولاً');return}if($('typeI'))$('typeI').disabled=true;return qResolve(k>=0&&norm(v)===norm(q.ans),q.ans,k<0)}
+ const ok=k===q.a;document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const kk=+b.dataset.k;if(kk===q.a)b.classList.add('ok');else if(kk===k)b.classList.add('no')});qResolve(ok,q.o[q.a],k<0)}
+function qResolve(ok,correct,timeout){if(Q.locked)return;Q.locked=true;stopTimer();const q=Q.qs[Q.i],el=(Date.now()-Q.t0)/1000;let gain=0;
+ if(ok){Q.correct++;gain=(10+Math.max(0,Math.round(5*(1-el/Q.sec))))*(Q.mult||1);if(Q.scored)Q.pts+=gain;confetti()}beep(ok);
+ document.querySelectorAll('.chip,[data-act=chkOrder],[data-act=chipReset]').forEach(b=>b.disabled=true);
  const last=Q.i+1>=Q.qs.length;
- $('fbx').innerHTML=`<div class="fb ${ok?'ok':'no'} pop">${ok?`🎉 أحسنتِ!${Q.scored?` +${gain} ⭐${gain>10?' (مكافأة سرعة ⚡)':''}`:''}`:`${k<0?'⏰ انتهى الوقت! ':'💡 '}الإجابة الصحيحة: <b class="en">${h(q.o[q.a])}</b>`}${q.e&&!ok?`<div style="margin-top:6px">${h(q.e)}</div>`:''}</div><button class="btn p" style="margin-top:10px;width:100%" data-act="next">${last?'النتيجة 🏁':'التالي ←'}</button>`;
+ $('fbx').innerHTML=`<div class="fb ${ok?'ok':'no'} pop">${ok?`🎉 أحسنتِ!${Q.scored?` +${gain} ⭐${el<Q.sec*.5?' (مكافأة سرعة ⚡)':''}`:''}`:`${timeout?'⏰ انتهى الوقت! ':'💡 '}الإجابة الصحيحة: <b class="en">${h(correct)}</b>`}${q.e&&!ok?`<div style="margin-top:6px">${h(q.e)}</div>`:''}</div><button class="btn p" style="margin-top:10px;width:100%" data-act="next">${last?'النتيجة 🏁':'التالي ←'}</button>`;
  if(ok)Q.auto=setTimeout(()=>{if(Q&&Q.locked)qNext()},1400)}
+function drawBuilt(){const q=Q.qs[Q.i];$('built').innerHTML=Q.built.length?Q.built.map((i,p)=>`<button class="chip on en" data-act="unchip" data-p="${p}">${h(q.ch[i])}</button>`).join(''):'<span class="mut small">اضغطي الكلمات بالترتيب الصحيح…</span>';document.querySelectorAll('#chips .chip').forEach(b=>b.classList.toggle('used',Q.built.includes(+b.dataset.i)))}
 function qNext(){clearTimeout(Q.auto);if(Q.i+1<Q.qs.length){Q.i++;qRender()}else qFinish()}
 async function qFinish(){const msg=Q.onDone?await Q.onDone(Q):'';const n=Q.qs.length;hdr();
  $('v-play').innerHTML=`<div class="qbox done pop"><svg width="110" height="110" viewBox="0 0 100 100" aria-hidden="true"><use href="#bot"/></svg><div class="big">${Q.correct} / ${n}</div><div style="color:var(--gold);font-size:28px;letter-spacing:3px">${'★'.repeat(Math.round(Q.correct/n*5))}${'☆'.repeat(5-Math.round(Q.correct/n*5))}</div>
@@ -661,9 +810,22 @@ async function qFinish(){const msg=Q.onDone?await Q.onDone(Q):'';const n=Q.qs.le
  if(Q.correct===n){confetti();beep(true)}show('play');Q=null}
 
 /* ---------- الأفعال ---------- */
+let M=null;
+function startMatch(){const s=me();if(needLogin())return;const g=s.grade,r=rng(cycle()*41+Date.now()%1000),ws=rot(WORDS[g],300+(g==='g1'?1:3),cycle(),6);
+ M={ws,left:sshuf(ws.map((w,i)=>({i,t:w[0]})),r),right:sshuf(ws.map((w,i)=>({i,t:w[2]})),r),sel:null,done:new Set(),miss:0,t0:Date.now()};drawMatch()}
+function drawMatch(){const s=me();$('v-play').innerHTML=`<div class="row" style="justify-content:space-between;margin:4px 0 12px"><h2 style="font-size:22px">🃏 لعبة التوصيل</h2><button class="btn s sm" data-go="arena">خروج</button></div>
+ <div class="qbox"><span class="mut small">اضغطي كلمة إنجليزية ثم معناها بالعربية. الأخطاء: <b>${M.miss}</b> · المتبقي: <b>${6-M.done.size}</b></span>
+ <div class="mgrid"><div style="display:grid;gap:8px">${M.left.map(x=>`<button class="mt en${M.done.has(x.i)?' done':''}${M.sel===x.i?' sel':''}" data-act="mt" data-s="L" data-i="${x.i}">${h(x.t)}</button>`).join('')}</div>
+ <div style="display:grid;gap:8px">${M.right.map(x=>`<button class="mt${M.done.has(x.i)?' done':''}" data-act="mt" data-s="R" data-i="${x.i}">${h(x.t)}</button>`).join('')}</div></div><div id="mres"></div></div>`;show('play')}
+async function matchTap(b){const i=+b.dataset.i;if(b.dataset.s==='L'){M.sel=i;drawMatch();return}if(M.sel===null){toast('اختاري الكلمة الإنجليزية أولاً');return}
+ if(M.sel===i){M.done.add(i);beep(true);speak(M.ws[i][0])}else{M.miss++;beep(false);b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),400)}M.sel=null;
+ if(M.done.size<6){if(M.done.has(i))drawMatch();else setTimeout(()=>{if(M)drawMatch()},400);return}
+ const s=me(),secs=Math.round((Date.now()-M.t0)/1000);let msg='';
+ if(s&&s.matchW!==cycle()){const p=Math.max(10,40-M.miss*5);s.matchW=cycle();award(s,p);s.answered=(s.answered||0)+6;s.history.push({c:'match_'+cycle(),t:'لعبة التوصيل',score:6,total:6,pts:p,d:today()});await save('students',s);hdr();msg=`كسبتِ ${p} ⭐`}else msg='النقاط تُحسب مرة واحدة كل أسبوع.';
+ confetti();drawMatch();$('mres').innerHTML=`<div class="fb ok pop">🎉 أحسنتِ! أنهيتِها في ${secs} ثانية مع ${M.miss} أخطاء. ${msg}</div><div class="row" style="margin-top:10px"><button class="btn p" data-act="match">🔁 جولة أخرى</button><button class="btn s" data-go="arena">المسابقات</button></div>`}
 function playComp(c){const s=me();if(needLogin())return;const first=!s.history.some(x=>x.c===c.id);
- startQuiz({title:c.title,qs:shuffle(c.qs),sec:c.sec||20,passage:c.passage,scored:first,onDone:async q=>{s.answered=(s.answered||0)+q.qs.length;let m='';
-  if(first){let bonus=q.correct===q.qs.length?20:0;award(s,q.pts+bonus);s.history.push({c:c.id,t:c.title,score:q.correct,total:q.qs.length,pts:q.pts+bonus,d:today()});m=`كسبتِ ${q.pts+bonus} ⭐${bonus?' (منها 20 مكافأة العلامة الكاملة)':''}`}else m='هذه جولة تدريب، النقاط تُحسب في المحاولة الأولى فقط.';
+ startQuiz({title:c.title,qs:shuffle(c.qs),sec:c.sec||20,passage:c.passage,mult:c.mult||1,scored:first,onDone:async q=>{s.answered=(s.answered||0)+q.qs.length;let m='';
+  if(first){let bonus=q.correct===q.qs.length?20:0;award(s,q.pts+bonus);s.history.push({c:c.id,t:c.title,score:q.correct,total:q.qs.length,pts:q.pts+bonus,d:today()});m=`كسبتِ ${q.pts+bonus} ⭐${bonus?' (منها 20 مكافأة العلامة الكاملة)':''}${(c.mult||1)>1?' · نقاط الفعالية مضاعفة 🎉':''}`}else m='هذه جولة تدريب، النقاط تُحسب في المحاولة الأولى فقط.';
   await save('students',s);return m}})}
 function playDaily(){const s=me();if(needLogin())return;if(s.lastDay===today()){toast('أنجزتِ سؤال اليوم ✅');return}
  startQuiz({title:'☀️ سؤال اليوم',qs:[dailyQ(s.grade)],sec:30,scored:true,back:'home',onDone:async q=>{const ln=s.lastDay;s.streak=ln===yday()?(s.streak||0)+1:1;s.streakMax=Math.max(s.streakMax||0,s.streak);s.lastDay=today();s.answered=(s.answered||0)+1;
@@ -710,7 +872,12 @@ const A={
  acceptCh:b=>acceptCh(b.dataset.id),
  play:b=>{const c=allComps('g1').concat(allComps('g3')).find(x=>x.id===b.dataset.id);if(c)playComp(c)},
  compBoard:b=>{UI.bTab='comp';UI.bComp=b.dataset.id;go('board')},
- ans:b=>qAnswer(+b.dataset.k),next:qNext,quit:()=>{stopTimer();Q=null;go('arena')},
+ ans:b=>qAnswer(+b.dataset.k),
+ chip:b=>{if(Q.locked||b.classList.contains('used'))return;Q.built.push(+b.dataset.i);drawBuilt()},
+ unchip:b=>{if(Q.locked)return;Q.built.splice(+b.dataset.p,1);drawBuilt()},
+ chipReset:()=>{if(Q.locked)return;Q.built=[];drawBuilt()},
+ chkOrder:()=>{const q=Q.qs[Q.i];if(Q.built.length<q.ch.length){toast('استخدمي كل الكلمات أولاً');return}qAnswer(1)},
+ match:()=>startMatch(),mt:b=>matchTap(b),next:qNext,quit:()=>{stopTimer();Q=null;go('arena')},
  lg:b=>{UI.lg=b.dataset.g;R.learn()},
  say:b=>speak(b.dataset.t,b.dataset.a),
  mic:b=>listen(b.dataset.t,m=>{const o=$(b.dataset.o);if(o)o.textContent=m}),
@@ -750,6 +917,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
 document.addEventListener('input',e=>{if(e.target.id==='stQ'){UI.sq=e.target.value;clearTimeout(UI.st);UI.st=setTimeout(()=>{R.admin();const q=$('stQ');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}},400)}});
 document.addEventListener('change',e=>{if(e.target.id==='bComp'){UI.bComp=e.target.value;R.board()}});
 document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target.id;
+ if(f==='typeF'){qAnswer(1);return}
  if(f==='loginF'){const name=$('lgName').value.trim().replace(/\s+/g,' ');if(name.split(' ').length<3){toast('اكتبي الاسم الثلاثي من فضلك');return}const grade=$('lgGrade').value,sec=$('lgSec').value;
   const id='s_'+Array.from(name+'|'+grade+'|'+sec).reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7).toString(36);let s=D.students.find(x=>x.id===id);
   if(!s){s={id,name,grade,sec,pts:0,weekPts:0,spent:0,owned:[],title:'',streak:0,streakMax:0,lastDay:'',answered:0,history:[],wins:0,pron:[],magCount:0,tip:'',tahDay:''};await save('students',s);toast('أهلاً بكِ يا '+short(name)+'! 🎉')}else toast('مرحباً بعودتك 👋');
