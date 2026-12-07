@@ -449,9 +449,17 @@ const Store={mode:'local',fs:null,
  lset(c,m){MEM[c]=m;try{localStorage.setItem(P+c,JSON.stringify(m))}catch(e){}},
  async all(c){if(this.mode==='cloud'){const s=await this.fs.collection(c).get();return s.docs.map(d=>({...d.data(),id:d.id}))}return Object.values(this.lget(c))},
  async put(c,o){if(this.mode==='cloud')return this.fs.collection(c).doc(o.id).set(JSON.parse(JSON.stringify(o)));const m=this.lget(c);m[o.id]=o;this.lset(c,m)},
- async del(c,id){if(this.mode==='cloud')return this.fs.collection(c).doc(id).delete();const m=this.lget(c);delete m[id];this.lset(c,m)}};
-const D={students:[],comps:[],challenges:[],settings:null};
-async function loadAll(){try{const [s,c,ch,m]=await Promise.all(['students','comps','challenges','meta'].map(x=>Store.all(x)));D.students=s;D.comps=c;D.challenges=ch;D.settings=m.find(x=>x.id==='settings')||null}catch(e){toast('تعذّر تحميل البيانات من السحابة')}}
+ async del(c,id){if(this.mode==='cloud')return this.fs.collection(c).doc(id).delete();const m=this.lget(c);delete m[id];this.lset(c,m)},
+ async inc(c,id,f){if(this.mode==='cloud'){const o={};for(const k in f)o[k]=firebase.firestore.FieldValue.increment(f[k]);return this.fs.collection(c).doc(id).set(o,{merge:true})}const m=this.lget(c),d=m[id]||{id};for(const k in f)d[k]=(d[k]||0)+f[k];m[id]=d;this.lset(c,m)}};
+const D={students:[],comps:[],challenges:[],settings:null,stats:null};
+async function loadAll(){try{const [s,c,ch,m]=await Promise.all(['students','comps','challenges','meta'].map(x=>Store.all(x)));D.students=s;D.comps=c;D.challenges=ch;D.settings=m.find(x=>x.id==='settings')||null;D.stats=m.find(x=>x.id==='stats')||null}catch(e){toast('تعذّر تحميل البيانات من السحابة')}}
+const dk=d=>'d'+dstr(d).replace(/-/g,'');
+const V=()=>{const s=D.stats||{};return {total:s.total||0,today:s[dk(new Date())]||0,devices:s.devices||0,s}};
+async function countVisit(){try{if(sessionStorage.getItem(P+'v'))return;sessionStorage.setItem(P+'v','1')}catch(e){}
+ let first=false;try{first=!localStorage.getItem(P+'dev');localStorage.setItem(P+'dev','1')}catch(e){}
+ const f={total:1,[dk(new Date())]:1};if(first)f.devices=1;
+ D.stats=D.stats||{id:'stats'};for(const k in f)D.stats[k]=(D.stats[k]||0)+f[k];
+ try{await Store.inc('meta','stats',f)}catch(e){}const vt=$('visTotal');if(vt){vt.textContent=V().total;$('visToday').textContent=V().today}}
 async function save(col,o){if(col==='meta')D.settings=o;else{const a=D[col],i=a.findIndex(x=>x.id===o.id);if(i>=0)a[i]=o;else a.push(o)}try{await Store.put(col,o)}catch(e){toast('تعذّر الحفظ، تحققي من الاتصال')}}
 async function remove(col,id){D[col]=D[col].filter(x=>x.id!==id);try{await Store.del(col,id)}catch(e){}}
 async function seed(){const s=seedData();for(const st of s.students)await save('students',st);for(const c of s.comps)await save('comps',c);await save('meta',s.settings)}
@@ -465,7 +473,7 @@ const setAdmin=v=>{ADMIN=v;try{v?localStorage.setItem(P+'admin','1'):localStorag
 const TEACHER=()=>S().teacher||'فاطمة المنتشري';
 const INIT=()=>S().initiative||('مبادرة المعلمة '+TEACHER());
 let mute=false,ac=null,DICT=null,dictCb=null;
-const UI={lg:'',bTab:'all',bGrade:'',bComp:'',ed:null};
+const UI={lg:'',bTab:'all',bGrade:'',bComp:'',ed:null,sq:'',sg:'g1',so:''};
 const S=()=>D.settings||{};
 const bal=s=>s.pts-(s.spent||0);
 const rankIn=(s,key='pts')=>D.students.filter(x=>x.grade===s.grade).sort((a,b)=>b[key]-a[key]).findIndex(x=>x.id===s.id)+1;
@@ -527,6 +535,7 @@ R.home=()=>{const s=me(),g=s?s.grade:'g1',st=D.students,answered=st.reduce((a,x)
    <path d="M232 70 c-6 -9 -20 -3 -14 8 l14 14 14 -14 c6 -11 -8 -17 -14 -8z" fill="#ff7eb3"/>
    </svg></div></div>
  <div class="stats"><div class="stat"><b>${st.length}</b><span>طالبة مشاركة</span></div><div class="stat"><b>${answered}</b><span>سؤالاً محلولاً</span></div><div class="stat"><b>${allComps(g).length}</b><span>مسابقة متاحة</span></div><div class="stat cd"><b id="cd">--</b><span>على المسابقة الأسبوعية</span></div></div>
+ <p class="small mut" style="margin:10px 2px 0">👀 زيارات المنصة: <b id="visTotal">${V().total}</b> · اليوم: <b id="visToday">${V().today}</b></p>
  <div class="daily"><div class="row" style="justify-content:space-between"><h2 style="font-size:22px">☀️ سؤال اليوم</h2>${s?`<span class="pill gold">🔥 سلسلتك: ${s.streak||0} ${s.streak===1?'يوم':'أيام'}</span>`:''}</div>
   <div class="en" style="text-align:right;font-weight:600">${h(dq.q)}</div>
   ${done?'<b>✅ أنجزتِ سؤال اليوم، عودي غداً لتكبر سلسلتك!</b>':`<div class="row"><button class="btn p" data-act="daily">أجيبي واكسبي نقاط السلسلة</button><span class="small">كل يوم متتالٍ يضاعف المكافأة</span></div>`}</div>
@@ -603,6 +612,9 @@ R.admin=()=>{if(!ADMIN){$('v-admin').innerHTML=`<div class="card" style="max-wid
  const st=S(),ed=UI.ed;const pv={g1:liveWinners('g1'),g3:liveWinners('g3')};
  $('v-admin').innerHTML=`<div class="row" style="justify-content:space-between;margin:4px 0 14px"><div class="row"><span class="av" style="width:56px;height:56px;font-size:26px">👩‍🏫</span><div><h2 style="font-size:24px">حساب المعلمة ${h(TEACHER())}</h2><span class="mut small">لوحة التحكم · ${h(st.school||'')}</span></div></div><button class="btn s sm" data-act="adminOut">تسجيل الخروج</button></div><div class="panel">
  <div class="stats" style="margin:0"><div class="stat"><b>${D.students.length}</b><span>طالبة</span></div><div class="stat"><b>${D.students.filter(x=>x.grade==='g1').length}</b><span>أول ثانوي</span></div><div class="stat"><b>${D.students.filter(x=>x.grade==='g3').length}</b><span>ثالث ثانوي</span></div><div class="stat"><b>${D.comps.length}</b><span>مسابقة أضفتِها (والمتجددة تلقائية)</span></div></div>
+ <div class="card" style="display:grid;gap:10px"><b style="font-size:18px">👀 زيارات المنصة</b><div class="stats" style="margin:0;grid-template-columns:repeat(3,minmax(0,1fr))"><div class="stat"><b>${V().total}</b><span>إجمالي الزيارات</span></div><div class="stat"><b>${V().today}</b><span>زيارات اليوم</span></div><div class="stat"><b>${V().devices}</b><span>أجهزة مختلفة</span></div></div>
+  ${(()=>{const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return {l:['أحد','إثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'][d.getDay()],v:V().s[dk(d)]||0}});const mx=Math.max(1,...days.map(x=>x.v));return '<div style="display:grid;gap:6px"><span class="small mut">آخر 7 أيام</span>'+days.map(x=>`<div class="row small" style="gap:8px;flex-wrap:nowrap"><span style="width:52px;flex:none">${x.l}</span><span style="flex:1;height:12px;background:var(--soft);border-radius:8px;overflow:hidden"><i style="display:block;height:100%;width:${x.v/mx*100}%;background:linear-gradient(90deg,var(--vi),var(--sky));border-radius:8px"></i></span><b style="width:36px;text-align:left;flex:none">${x.v}</b></div>`).join('')+'</div>'})()}
+  <span class="small mut">تُحسب الزيارة مرة واحدة لكل فتح للمنصة، و"أجهزة مختلفة" تقريبية لعدد الطالبات اللواتي زرن المنصة.</span></div>
  <div class="card row"><span class="grow" style="flex:1">📊 تصدير نتائج الطالبات ونقاطهن لملف Excel (CSV)</span><button class="btn g sm" data-act="csv">⬇️ تصدير</button></div>
  <details class="card" open><summary>📰 المجلة الأسبوعية</summary><div style="display:grid;gap:10px"><p class="mut small" style="margin:0">المتصدرات الآن حسب نقاط الأسبوع. عدّلي الألقاب ثم انشري؛ سيُصفَّر رصيد الأسبوع ويبقى الرصيد التراكمي.</p>
   ${['g1','g3'].map(g=>`<b>${GR[g]}</b>${pv[g].map((w,i)=>`<div class="row"><span style="flex:1 1 160px">${['🥇','🥈','🥉'][i]} ${h(w.name)} · ${w.pts}⭐</span><input style="flex:1 1 180px" id="mt-${g}-${i}" value="${h(w.title)}" dir="ltr" aria-label="اللقب"></div>`).join('')||'<span class="mut">لا توجد طالبات</span>'}`).join('')}
@@ -616,6 +628,13 @@ R.admin=()=>{if(!ADMIN){$('v-admin').innerHTML=`<div class="card" style="max-wid
  <details class="card"><summary>📣 شريط الأخبار والرسائل التحفيزية</summary><div style="display:grid;gap:10px"><div class="row"><input id="newsI" style="flex:1 1 220px" placeholder="مثال: أحسنتنّ يا بطلات! 🌟"><button class="btn p sm" data-act="newsAdd">إضافة</button></div><div class="list">${(st.news||[]).map((n,i)=>`<div class="li"><span class="grow">${h(n)}</span><button class="btn d sm" data-act="newsDel" data-i="${i}">حذف</button></div>`).join('')}</div></div></details>
  <details class="card"><summary>🏫 الإعدادات</summary><form id="setF" style="display:grid;gap:10px"><div class="f2"><label>اسم المبادرة<input id="sInit" value="${h(INIT())}"></label><label>اسم المدرسة<input id="sSchool" value="${h(st.school||'')}"></label><label>اسم المعلمة (للتوقيع)<input id="sTeacher" value="${h(st.teacher||'')}"></label><label>موعد المسابقة القادمة<input id="sNext" type="datetime-local" value="${h(st.nextComp||'')}"></label><label>اسم المستخدم للدخول<input id="sUser" value="${h(st.user||'fatimah')}" dir="ltr"></label><label>كلمة مرور جديدة (اتركيها فارغة لعدم التغيير)<input id="sPin" type="password" dir="ltr" autocomplete="new-password"></label></div><button class="btn p sm" style="justify-self:start">حفظ الإعدادات</button></form>
   <p class="small mut" style="margin:0">طريقة الحفظ: ${Store.mode==='cloud'?'☁️ Firebase (مشتركة بين الأجهزة)':'💾 محلية على هذا الجهاز'}</p></details>
+ <details class="card" id="stuBox"${UI.so||UI.sq?' open':''}><summary>👩‍🎓 إدارة الطالبات</summary><div style="display:grid;gap:10px">
+  <p class="small mut" style="margin:0">اضغطي اسم الطالبة لعرض نتائجها، ثم احذفي نتيجة مسابقة معيّنة (تُخصم نقاطها)، أو صفّري نقاطها، أو احذفيها بالكامل.</p>
+  <div class="seg">${['g1','g3'].map(x=>`<button aria-pressed="${x===UI.sg}" data-act="stG" data-g="${x}">${GR[x]}</button>`).join('')}</div>
+  <input id="stQ" placeholder="ابحثي باسم الطالبة" value="${h(UI.sq)}" aria-label="بحث">
+  <div class="list">${D.students.filter(s=>s.grade===UI.sg&&(!UI.sq||s.name.includes(UI.sq))).sort((a,b)=>a.name.localeCompare(b.name,'ar')).map(s=>`<div class="li" style="flex-wrap:wrap"><button class="grow" style="text-align:start" data-act="stOpen" data-id="${h(s.id)}"><b>${h(s.name)}</b><div class="small mut">شعبة ${h(s.sec)} · ${s.pts}⭐ · ${s.history.length} مسابقة ${UI.so===s.id?'▴':'▾'}</div></button>
+   ${UI.so===s.id?`<div style="flex-basis:100%;display:grid;gap:6px;margin-top:8px">${s.history.length?s.history.map((x,i)=>`<div class="row small" style="background:var(--soft);border-radius:12px;padding:6px 10px"><span style="flex:1">${h(x.t)} · ${x.score}/${x.total} · +${x.pts}⭐ <span class="mut">${h(x.d)}</span></span><button class="btn d sm" data-act="stHist" data-id="${h(s.id)}" data-i="${i}">حذف النتيجة</button></div>`).join(''):'<span class="small mut">لا توجد نتائج مسابقات</span>'}
+   <div class="row"><button class="btn s sm" data-act="stReset" data-id="${h(s.id)}">تصفير النقاط</button><button class="btn d sm" data-act="stDel" data-id="${h(s.id)}">حذف الطالبة نهائياً</button></div></div>`:''}</div>`).join('')||'<div class="empty">لا توجد طالبات</div>'}</div></div></details>
  <details class="card"><summary>🧹 إدارة البيانات</summary><div style="display:grid;gap:10px"><p class="small mut" style="margin:0">احذفي الطالبات التجريبيات قبل الاستخدام الفعلي، أو أعيدي البيانات التجريبية للتجربة.</p><div class="row"><button class="btn d sm" data-act="clearDemo">حذف الطالبات التجريبيات</button><button class="btn s sm" data-act="reseed">إعادة البيانات التجريبية</button></div></div></details></div>`};
 
 /* ---------- محرّك الأسئلة ---------- */
@@ -718,11 +737,17 @@ const A={
   await save('comps',c);UI.ed=null;toast('تم حفظ المسابقة ✅');R.admin()},
  newsAdd:async()=>{const v=$('newsI').value.trim();if(!v)return;const st={...S(),news:[...(S().news||[]),v]};await save('meta',st);hdr();R.admin()},
  newsDel:async b=>{const n=(S().news||[]).slice();n.splice(+b.dataset.i,1);await save('meta',{...S(),news:n});hdr();R.admin()},
+ stG:b=>{UI.sg=b.dataset.g;UI.so='';R.admin()},
+ stOpen:b=>{UI.so=UI.so===b.dataset.id?'':b.dataset.id;R.admin()},
+ stHist:async b=>{if(!armed(b,'تأكيد'))return;const s=D.students.find(x=>x.id===b.dataset.id);if(!s)return;const e=s.history.splice(+b.dataset.i,1)[0];if(e){s.pts=Math.max(0,s.pts-e.pts);s.weekPts=Math.max(0,(s.weekPts||0)-e.pts)}await save('students',s);toast('تم حذف النتيجة وخصم نقاطها');R.admin()},
+ stReset:async b=>{if(!armed(b,'تأكيد التصفير'))return;const s=D.students.find(x=>x.id===b.dataset.id);if(!s)return;s.pts=0;s.weekPts=0;s.spent=0;s.history=[];s.streak=0;await save('students',s);toast('تم تصفير نقاط الطالبة');R.admin()},
+ stDel:async b=>{if(!armed(b,'تأكيد الحذف النهائي'))return;const id=b.dataset.id;await remove('students',id);for(const c of D.challenges.filter(c=>c.from===id||c.to===id))await remove('challenges',c.id);UI.so='';toast('تم حذف الطالبة');R.admin()},
  clearDemo:async b=>{if(!armed(b))return;for(const s of D.students.filter(x=>x.demo))await remove('students',s.id);toast('تم حذف الطالبات التجريبيات');R.admin()},
  reseed:async b=>{if(!armed(b))return;await seed();toast('أُعيدت البيانات التجريبية');R.admin()}};
 
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go);return}const a=e.target.closest('[data-act]');if(a&&A[a.dataset.act]){A[a.dataset.act](a)}
  if(e.target.id==='modal')$('modal').classList.add('hide')});
+document.addEventListener('input',e=>{if(e.target.id==='stQ'){UI.sq=e.target.value;clearTimeout(UI.st);UI.st=setTimeout(()=>{R.admin();const q=$('stQ');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}},400)}});
 document.addEventListener('change',e=>{if(e.target.id==='bComp'){UI.bComp=e.target.value;R.board()}});
 document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target.id;
  if(f==='loginF'){const name=$('lgName').value.trim().replace(/\s+/g,' ');if(name.split(' ').length<3){toast('اكتبي الاسم الثلاثي من فضلك');return}const grade=$('lgGrade').value,sec=$('lgSec').value;
@@ -733,7 +758,7 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
  if(f==='setF'){await save('meta',{...S(),initiative:$('sInit').value.trim(),school:$('sSchool').value.trim(),teacher:$('sTeacher').value.trim(),nextComp:$('sNext').value,user:$('sUser').value.trim()||'fatimah',pin:$('sPin').value.trim()||S().pin||'1234'});toast('تم حفظ الإعدادات ✅');hdr()}});
 addEventListener('hashchange',route);
 
-(async()=>{await Store.init();await loadAll();if(!D.settings){await seed()}else if(!D.settings.user||D.settings.teacher==='معلمة اللغة الإنجليزية'){await save('meta',{...D.settings,user:D.settings.user||'fatimah',teacher:D.settings.teacher==='معلمة اللغة الإنجليزية'?'فاطمة المنتشري':D.settings.teacher})}route();
+(async()=>{await Store.init();await loadAll();if(!D.settings){await seed()}else if(!D.settings.user||D.settings.teacher==='معلمة اللغة الإنجليزية'){await save('meta',{...D.settings,user:D.settings.user||'fatimah',teacher:D.settings.teacher==='معلمة اللغة الإنجليزية'?'فاطمة المنتشري':D.settings.teacher})}route();countVisit();
  if(window.claude)try{DICT=await claude.use('dictation');if(DICT){DICT.onFinal(({text})=>{if(dictCb){const f=dictCb;dictCb=null;f(text);DICT.stop().catch(()=>{})}});DICT.onState(({state})=>{if(state==='idle'&&dictCb){dictCb=null}})}}catch(e){DICT=null}
  try{speechSynthesis.getVoices()}catch(e){}})();
 }
