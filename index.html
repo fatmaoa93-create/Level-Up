@@ -589,7 +589,7 @@ const Store={mode:'local',fs:null,
  async del(c,id){if(this.mode==='cloud')return this.fs.collection(c).doc(id).delete();const m=this.lget(c);delete m[id];this.lset(c,m)},
  async inc(c,id,f){if(this.mode==='cloud'){const o={};for(const k in f)o[k]=firebase.firestore.FieldValue.increment(f[k]);return this.fs.collection(c).doc(id).set(o,{merge:true})}const m=this.lget(c),d=m[id]||{id};for(const k in f)d[k]=(d[k]||0)+f[k];m[id]=d;this.lset(c,m)}};
 const D={students:[],comps:[],challenges:[],settings:null,stats:null};
-async function loadAll(){try{const [s,c,ch,m]=await Promise.all(['students','comps','challenges','meta'].map(x=>Store.all(x)));D.students=s;D.comps=c;D.challenges=ch;D.settings=m.find(x=>x.id==='settings')||null;D.stats=m.find(x=>x.id==='stats')||null}catch(e){toast('تعذّر تحميل البيانات من السحابة')}}
+async function loadAll(){try{const [s,c,ch,m]=await Promise.all(['students','comps','challenges','meta'].map(x=>Store.all(x)));D.students=s;D.comps=c;D.challenges=ch;D.settings=m.find(x=>x.id==='settings')||null;D.stats=m.find(x=>x.id==='stats')||null;return true}catch(e){toast('تعذّر تحميل البيانات، تحققي من الاتصال');return false}}
 const dk=d=>'d'+dstr(d).replace(/-/g,'');
 const V=()=>{const s=D.stats||{};return {total:s.total||0,today:s[dk(new Date())]||0,devices:s.devices||0,s}};
 async function countVisit(){try{if(sessionStorage.getItem(P+'v'))return;sessionStorage.setItem(P+'v','1')}catch(e){}
@@ -599,7 +599,10 @@ async function countVisit(){try{if(sessionStorage.getItem(P+'v'))return;sessionS
  try{await Store.inc('meta','stats',f)}catch(e){}const vt=$('visTotal');if(vt){vt.textContent=V().total;$('visToday').textContent=V().today}}
 async function save(col,o){if(col==='meta')D.settings=o;else{const a=D[col],i=a.findIndex(x=>x.id===o.id);if(i>=0)a[i]=o;else a.push(o)}try{await Store.put(col,o)}catch(e){toast('تعذّر الحفظ، تحققي من الاتصال')}}
 async function remove(col,id){D[col]=D[col].filter(x=>x.id!==id);try{await Store.del(col,id)}catch(e){}}
-async function seed(){const s=seedData();for(const st of s.students)await save('students',st);for(const c of s.comps)await save('comps',c);await save('meta',s.settings)}
+async function purgeDemo(){for(const s of D.students.filter(x=>x.demo||String(x.id).startsWith('demo_')))await remove('students',s.id);
+ for(const c of D.challenges.filter(c=>String(c.from).startsWith('demo_')||String(c.to).startsWith('demo_')))await remove('challenges',c.id);
+ const m=S().magazine;if(m){const isDemo=w=>String(w.id).startsWith('demo_');if([...(m.g1||[]),...(m.g3||[])].some(isDemo)){const n={...m,g1:(m.g1||[]).filter(w=>!isDemo(w)),g3:(m.g3||[]).filter(w=>!isDemo(w))};await save('meta',{...S(),magazine:n.g1.length||n.g3.length?n:null})}}}
+async function seed(){const s=seedData();for(const c of s.comps)await save('comps',c);if(D.settings){const k=D.settings;await save('meta',{...s.settings,...k,id:'settings'})}else await save('meta',s.settings)}
 
 /* ---------- الحالة العامة ---------- */
 let myId='';try{myId=localStorage.getItem(P+'me')||''}catch(e){}
@@ -756,7 +759,10 @@ R.admin=()=>{if(!ADMIN){$('v-admin').innerHTML=`<div class="card" style="max-wid
  <div class="card row"><span class="grow" style="flex:1">📊 تصدير نتائج الطالبات ونقاطهن لملف Excel (CSV)</span><button class="btn g sm" data-act="csv">⬇️ تصدير</button></div>
  <details class="card" open><summary>📰 المجلة الأسبوعية</summary><div style="display:grid;gap:10px"><p class="mut small" style="margin:0">المتصدرات الآن حسب نقاط الأسبوع. عدّلي الألقاب ثم انشري؛ سيُصفَّر رصيد الأسبوع ويبقى الرصيد التراكمي.</p>
   ${['g1','g3'].map(g=>`<b>${GR[g]}</b>${pv[g].map((w,i)=>`<div class="row"><span style="flex:1 1 160px">${['🥇','🥈','🥉'][i]} ${h(w.name)} · ${w.pts}⭐</span><input style="flex:1 1 180px" id="mt-${g}-${i}" value="${h(w.title)}" dir="ltr" aria-label="اللقب"></div>`).join('')||'<span class="mut">لا توجد طالبات</span>'}`).join('')}
-  <button class="btn p" data-act="publish">✅ اعتماد ونشر المجلة وتصفير الأسبوع</button>${st.magazine?`<span class="small mut">آخر عدد منشور: ${h(st.magazine.issue)} بتاريخ ${h(st.magazine.date)}، وشهادات الشكر متاحة من صفحة المجلة.</span>`:''}</div></details>
+  <button class="btn p" data-act="publish">✅ اعتماد ونشر المجلة وتصفير الأسبوع</button>
+  ${st.magazine?`<div style="display:grid;gap:8px;border-top:1px solid var(--ln);padding-top:10px"><b>العدد المنشور حالياً: ${h(st.magazine.issue)} · ${h(st.magazine.date)}</b><span class="small mut">احذفي أي اسم من المجلة المنشورة، أو امسحي العدد كاملاً.</span>
+   ${['g1','g3'].map(g=>(st.magazine[g]||[]).map((w,i)=>`<div class="li small"><span class="grow">${['🥇','🥈','🥉'][i]||'⭐'} ${h(w.name)} · ${GR[g]}</span><button class="btn d sm" data-act="magDel" data-g="${g}" data-i="${i}">حذف الاسم</button></div>`).join('')).join('')||'<span class="small mut">لا توجد أسماء في العدد المنشور.</span>'}
+   <button class="btn d sm" data-act="magClear" style="justify-self:start">🗑️ مسح المجلة المنشورة بالكامل</button></div>`:'<span class="small mut">لا يوجد عدد منشور حالياً، وصفحة المجلة تعرض معاينة مباشرة لمتصدرات الأسبوع.</span>'}</div></details>
  <details class="card"${ed?' open':''}><summary>🎯 المسابقات والأسئلة</summary><div style="display:grid;gap:10px">
   ${ed?`<div style="display:grid;gap:10px"><label>عنوان المسابقة<input id="edT" value="${h(ed.title||'')}"></label><div class="f2"><label>النوع<select id="edType">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${ed.type===k?'selected':''}>${v[1]}</option>`).join('')}</select></label><label>الصف<select id="edG">${['g1','g3'].map(x=>`<option value="${x}" ${ed.grade===x?'selected':''}>${GR[x]}</option>`).join('')}</select></label><label>ثوانٍ لكل سؤال<input id="edSec" type="number" min="5" max="120" value="${ed.sec||20}"></label></div>
   <label>نص القراءة (اختياري)<textarea id="edP" dir="ltr">${h(ed.passage||'')}</textarea></label>
@@ -773,7 +779,7 @@ R.admin=()=>{if(!ADMIN){$('v-admin').innerHTML=`<div class="card" style="max-wid
   <div class="list">${D.students.filter(s=>s.grade===UI.sg&&(!UI.sq||s.name.includes(UI.sq))).sort((a,b)=>a.name.localeCompare(b.name,'ar')).map(s=>`<div class="li" style="flex-wrap:wrap"><button class="grow" style="text-align:start" data-act="stOpen" data-id="${h(s.id)}"><b>${h(s.name)}</b><div class="small mut">شعبة ${h(s.sec)} · ${s.pts}⭐ · ${s.history.length} مسابقة ${UI.so===s.id?'▴':'▾'}</div></button>
    ${UI.so===s.id?`<div style="flex-basis:100%;display:grid;gap:6px;margin-top:8px">${s.history.length?s.history.map((x,i)=>`<div class="row small" style="background:var(--soft);border-radius:12px;padding:6px 10px"><span style="flex:1">${h(x.t)} · ${x.score}/${x.total} · +${x.pts}⭐ <span class="mut">${h(x.d)}</span></span><button class="btn d sm" data-act="stHist" data-id="${h(s.id)}" data-i="${i}">حذف النتيجة</button></div>`).join(''):'<span class="small mut">لا توجد نتائج مسابقات</span>'}
    <div class="row"><button class="btn s sm" data-act="stReset" data-id="${h(s.id)}">تصفير النقاط</button><button class="btn d sm" data-act="stDel" data-id="${h(s.id)}">حذف الطالبة نهائياً</button></div></div>`:''}</div>`).join('')||'<div class="empty">لا توجد طالبات</div>'}</div></div></details>
- <details class="card"><summary>🧹 إدارة البيانات</summary><div style="display:grid;gap:10px"><p class="small mut" style="margin:0">احذفي الطالبات التجريبيات قبل الاستخدام الفعلي، أو أعيدي البيانات التجريبية للتجربة.</p><div class="row"><button class="btn d sm" data-act="clearDemo">حذف الطالبات التجريبيات</button><button class="btn s sm" data-act="reseed">إعادة البيانات التجريبية</button></div></div></details></div>`};
+ <details class="card"><summary>🧹 إدارة البيانات</summary><div style="display:grid;gap:10px"><p class="small mut" style="margin:0">أُزيلت البيانات التجريبية تلقائياً. إن ظهرت أي طالبة تجريبية متبقية فاحذفيها من هنا.</p><div class="row"><button class="btn d sm" data-act="clearDemo">حذف الطالبات التجريبيات</button></div></div></details></div>`};
 
 /* ---------- محرّك الأسئلة ---------- */
 let Q=null;
@@ -909,7 +915,9 @@ const A={
  stHist:async b=>{if(!armed(b,'تأكيد'))return;const s=D.students.find(x=>x.id===b.dataset.id);if(!s)return;const e=s.history.splice(+b.dataset.i,1)[0];if(e){s.pts=Math.max(0,s.pts-e.pts);s.weekPts=Math.max(0,(s.weekPts||0)-e.pts)}await save('students',s);toast('تم حذف النتيجة وخصم نقاطها');R.admin()},
  stReset:async b=>{if(!armed(b,'تأكيد التصفير'))return;const s=D.students.find(x=>x.id===b.dataset.id);if(!s)return;s.pts=0;s.weekPts=0;s.spent=0;s.history=[];s.streak=0;await save('students',s);toast('تم تصفير نقاط الطالبة');R.admin()},
  stDel:async b=>{if(!armed(b,'تأكيد الحذف النهائي'))return;const id=b.dataset.id;await remove('students',id);for(const c of D.challenges.filter(c=>c.from===id||c.to===id))await remove('challenges',c.id);UI.so='';toast('تم حذف الطالبة');R.admin()},
- clearDemo:async b=>{if(!armed(b))return;for(const s of D.students.filter(x=>x.demo))await remove('students',s.id);toast('تم حذف الطالبات التجريبيات');R.admin()},
+ magDel:async b=>{if(!armed(b,'تأكيد'))return;const st={...S()},m=st.magazine?JSON.parse(JSON.stringify(st.magazine)):null;if(!m)return;(m[b.dataset.g]||[]).splice(+b.dataset.i,1);st.magazine=(m.g1||[]).length||(m.g3||[]).length?m:null;await save('meta',st);toast('تم حذف الاسم من المجلة');R.admin()},
+ magClear:async b=>{if(!armed(b,'تأكيد المسح'))return;await save('meta',{...S(),magazine:null});toast('تم مسح المجلة المنشورة');R.admin()},
+ clearDemo:async b=>{if(!armed(b))return;await purgeDemo();toast('تم حذف الطالبات التجريبيات');R.admin()},
  reseed:async b=>{if(!armed(b))return;await seed();toast('أُعيدت البيانات التجريبية');R.admin()}};
 
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go);return}const a=e.target.closest('[data-act]');if(a&&A[a.dataset.act]){A[a.dataset.act](a)}
@@ -922,11 +930,13 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
   const id='s_'+Array.from(name+'|'+grade+'|'+sec).reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7).toString(36);let s=D.students.find(x=>x.id===id);
   if(!s){s={id,name,grade,sec,pts:0,weekPts:0,spent:0,owned:[],title:'',streak:0,streakMax:0,lastDay:'',answered:0,history:[],wins:0,pron:[],magCount:0,tip:'',tahDay:''};await save('students',s);toast('أهلاً بكِ يا '+short(name)+'! 🎉')}else toast('مرحباً بعودتك 👋');
   setMe(id);go('home')}
- if(f==='pinF'){if($('uI').value.trim().toLowerCase()===String(S().user||'fatimah').toLowerCase()&&$('pinI').value===String(S().pin||'1234')){setAdmin(true);hdr();toast('أهلاً أ. '+short(TEACHER())+' 🌸');R.admin()}else toast('اسم المستخدم أو كلمة المرور غير صحيحة')}
+ if(f==='pinF'){if(!D.settings){toast('تعذّر الاتصال بقاعدة البيانات، حدّثي الصفحة وحاولي مجدداً');return}if($('uI').value.trim().toLowerCase()===String(S().user||'fatimah').toLowerCase()&&$('pinI').value===String(S().pin||'1234')){setAdmin(true);hdr();toast('أهلاً أ. '+short(TEACHER())+' 🌸');R.admin()}else toast('اسم المستخدم أو كلمة المرور غير صحيحة')}
  if(f==='setF'){await save('meta',{...S(),initiative:$('sInit').value.trim(),school:$('sSchool').value.trim(),teacher:$('sTeacher').value.trim(),nextComp:$('sNext').value,user:$('sUser').value.trim()||'fatimah',pin:$('sPin').value.trim()||S().pin||'1234'});toast('تم حفظ الإعدادات ✅');hdr()}});
 addEventListener('hashchange',route);
 
-(async()=>{await Store.init();await loadAll();if(!D.settings){await seed()}else if(!D.settings.user||D.settings.teacher==='معلمة اللغة الإنجليزية'){await save('meta',{...D.settings,user:D.settings.user||'fatimah',teacher:D.settings.teacher==='معلمة اللغة الإنجليزية'?'فاطمة المنتشري':D.settings.teacher})}route();countVisit();
+(async()=>{await Store.init();let ok=await loadAll();if(!ok){await new Promise(r=>setTimeout(r,2000));ok=await loadAll()}
+ if(ok&&D.settings)await purgeDemo();
+ if(ok&&!D.settings){let again=null;try{again=(await Store.all('meta')).find(x=>x.id==='settings')}catch(e){}if(again)D.settings=again;else await seed()}else if(D.settings&&(!D.settings.user||D.settings.teacher==='معلمة اللغة الإنجليزية')){await save('meta',{...D.settings,user:D.settings.user||'fatimah',teacher:D.settings.teacher==='معلمة اللغة الإنجليزية'?'فاطمة المنتشري':D.settings.teacher})}route();countVisit();
  if(window.claude)try{DICT=await claude.use('dictation');if(DICT){DICT.onFinal(({text})=>{if(dictCb){const f=dictCb;dictCb=null;f(text);DICT.stop().catch(()=>{})}});DICT.onState(({state})=>{if(state==='idle'&&dictCb){dictCb=null}})}}catch(e){DICT=null}
  try{speechSynthesis.getVoices()}catch(e){}})();
 }
